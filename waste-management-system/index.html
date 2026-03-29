@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SachaClean - Smart Waste Management</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Leaflet Maps CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- App Container -->
+    <div id="app-container">
+        <!-- Views will be dynamically loaded here by app.js -->
+        
+        <!-- Loading Screen (Initial) -->
+        <div id="view-loading" class="view active-view flex-center">
+            <div class="loader-container">
+                <i class="ph ph-recycle loader-icon spin"></i>
+                <h2>SachaClean</h2>
+                <p>Initializing smart system...</p>
+            </div>
+        </div>
+
+        <!-- Login View -->
+        <div id="view-login" class="view flex-center">
+            <div class="glass-card login-card">
+                <div class="login-header">
+                    <i class="ph-fill ph-leaf logo-icon main-gradient-text"></i>
+                    <h2>SachaClean</h2>
+                    <p>Smart Waste Management System</p>
+                </div>
+                
+                <div class="role-selector">
+                    <button class="role-btn active" data-role="user">Citizen</button>
+                    <button class="role-btn" data-role="municipality">Municipality</button>
+                    <button class="role-btn" data-role="admin">Admin</button>
+                </div>
+
+                <form id="login-form">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <div class="input-wrapper">
+                            <i class="ph ph-user"></i>
+                            <input type="email" id="login-email" required placeholder="user@demo.com">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <i class="ph ph-lock"></i>
+                            <input type="password" id="login-password" required placeholder="demo123">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mt-4">Login to Dashboard</button>
+                </form>
+                <div class="demo-hints mt-4">
+                    <small class="text-muted">Demo Credentials:</small>
+                    <div id="demo-credentials" class="creds-box">
+                        <span class="cred-pill">user@demo.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Layout (Sidebar + Content) -->
+        <div id="view-main" class="view layout-wrapper">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <i class="ph-fill ph-leaf logo-icon"></i>
+                    <h2>SachaClean</h2>
+                    <button id="mobile-menu-close" class="mobile-only icon-btn"><i class="ph ph-x"></i></button>
+                </div>
+                
+                <div class="user-profile-mini">
+                    <div class="avatar" id="nav-avatar">U</div>
+                    <div class="user-info">
+                        <span id="nav-user-name" class="fw-600">User Name</span>
+                        <span id="nav-user-role" class="text-sm text-muted">Role</span>
+                    </div>
+                </div>
+
+                <ul id="sidebar-nav" class="nav-links">
+                    <!-- Nav links injected globally via JS based on role -->
+                </ul>
+
+                <div class="sidebar-footer">
+                    <button id="btn-logout" class="btn btn-ghost w-100 justify-start text-danger">
+                        <i class="ph ph-sign-out"></i> Logout
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Topbar -->
+                <header class="topbar">
+                    <button id="mobile-menu-toggle" class="mobile-only icon-btn"><i class="ph ph-list"></i></button>
+                    <h2 id="page-title">Dashboard</h2>
+                    <div class="topbar-actions">
+                        <button class="icon-btn notification-btn">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="notification-badge">3</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Page Content Container -->
+                <div id="page-content" class="page-content">
+                    <!-- Dynamic content loads here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Modals Container -->
+    <div id="modal-container"></div>
+
+    <!-- External Libraries -->
+    <!-- Leaflet Maps JS -->
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- TensorFlow.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+    <!-- MobileNet Image Classification Model -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0/dist/mobilenet.min.js"></script>
+    <!-- Chart.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Application Code -->
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+</body>
+</html>
